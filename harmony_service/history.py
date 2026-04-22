@@ -11,8 +11,6 @@ import h5py
 
 from harmony_service_lib.provenance import get_updated_history_metadata
 
-from harmony_service.utilities import get_file_mimetype
-
 
 PROGRAM = "Harmony Trajectory Subsetter"
 
@@ -25,21 +23,17 @@ def update_history_metadata(
     If either an existing History or history global attribute exists, append
     information as a new line to the existing value. Otherwise create a new
     attribute called "history".
-
-    A history attribute can only be created/ammended in HDF5 and NetCDF4 files
-    (i.e., not GeoTIFF).
     """
-    if needs_history_metadata(binary_parameters["--outfile"]):
-        with h5py.File(binary_parameters["--outfile"], "a") as output_file:
-            history_attribute_name, existing_history = read_history_attrs(output_file)
+    with h5py.File(binary_parameters["--outfile"], "a") as output_file:
+        history_attribute_name, existing_history = read_history_attrs(output_file)
 
-            write_history_attrs(
-                output_file,
-                binary_parameters,
-                history_attribute_name,
-                existing_history,
-                variables,
-            )
+        write_history_attrs(
+            output_file,
+            binary_parameters,
+            history_attribute_name,
+            existing_history,
+            variables,
+        )
 
 
 def read_history_attrs(output_file: h5py.File) -> tuple[str, str | None]:
@@ -103,19 +97,6 @@ def get_semantic_version() -> str:
         if not semantic_version:
             return "[version not found]"
         return semantic_version
-
-
-def needs_history_metadata(output_file_name: str) -> bool:
-    """Checks if history should be added to the output file.
-
-    The history attribute should be created/updated if the output is either
-    HDF5 or NetCDF4 formatted. The only available format that is not HDF5 or
-    NetCDF4 formatted is GeoTIFF. If the mime type is not recognized, it
-    defaults to NetCDF4.
-
-    """
-    file_format = get_file_mimetype(output_file_name)
-    return file_format not in ("image/tiff", "image/tif")
 
 
 def get_subset_parameters(

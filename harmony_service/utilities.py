@@ -30,8 +30,6 @@ KNOWN_MIME_TYPES = {
     ".nc": "application/x-netcdf",
     ".h5": "application/x-hdf",
     ".hdf5": "application/x-hdf",
-    ".tif": "image/tiff",
-    ".tiff": "image/tiff",
 }
 
 

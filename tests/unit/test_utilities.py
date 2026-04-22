@@ -56,8 +56,6 @@ class TestUtilities(TestCase):
             ["file.h5", "application/x-hdf5"],
             ["file.hdf5", "application/x-hdf"],
             ["file.hdf", "application/x-hdf"],
-            ["file.tif", "image/tiff"],
-            ["file.tiff", "image/tiff"],
             ["file.csv", "text/csv"],
             ["file.unknown", None],
         ]

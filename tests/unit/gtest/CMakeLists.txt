@@ -58,8 +58,6 @@ add_executable(subsetter_test
 
 target_link_libraries(subsetter_test
                       GTest::gtest_main
-                      geotiff
-                      tiff
                       jpeg
                       lzma
                       boost_program_options
@@ -87,8 +85,6 @@ add_executable(subsetter_requiring_temporal_subsetting_test
 target_link_libraries(subsetter_requiring_temporal_subsetting_test
                       GTest::gtest_main
                       GTest::gmock_main
-                      geotiff
-                      tiff
                       jpeg
                       lzma
                       boost_program_options

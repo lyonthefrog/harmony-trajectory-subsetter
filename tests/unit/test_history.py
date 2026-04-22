@@ -10,7 +10,6 @@ from harmony_service.history import (
     PROGRAM,
     get_semantic_version,
     get_subset_parameters,
-    needs_history_metadata,
     update_history_metadata,
     write_history_attrs,
 )
@@ -85,20 +84,6 @@ def test_update_history_metadata_existing_history_uppercase(sample_hdf5_file):
             == f"old history\n2000-01-02T03:04:05+00:00 {PROGRAM} "
             f'{get_semantic_version()} ["All variables."]'
         )
-
-
-def test_needs_history_metadata():
-    """A history attribute should only be created for HDF5 and NetCDF4 files.
-
-    If the file type is not recognized, it defaults to `.nc4`.
-    """
-    assert needs_history_metadata("file.nc4") is True
-    assert needs_history_metadata("file.nc") is True
-    assert needs_history_metadata("file.h5") is True
-    assert needs_history_metadata("file.hdf5") is True
-    assert needs_history_metadata("file.tif") is False
-    assert needs_history_metadata("file.tiff") is False
-    assert needs_history_metadata("file.unknown") is True
 
 
 def test_get_semantic_version_found(tmp_path, monkeypatch):

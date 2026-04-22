@@ -264,15 +264,6 @@ class Configuration
                     resolutions.insert(make_pair(groupnamePattern, keyinfo));
                 }
             }
-
-            if (root.get_child_optional("Projections"))
-            {
-                BOOST_FOREACH (property_tree::ptree::value_type &v,
-                               root.get_child("Projections"))
-                {
-                    projections.insert(make_pair(v.first, v.second.data()));
-                }
-            }
         }
         catch (std::exception &ex)
         {
@@ -314,12 +305,6 @@ class Configuration
      *
      */
     void setFreeboardSwathSegment(bool exist) { freeboardSwathSegment = exist; }
-
-    /**
-     * @return boolean value whether the freeboard swath segment group exists in
-     * the input file
-     */
-    bool freeboardSwathSegmentExist() { return freeboardSwathSegment; }
 
     /**
      * get shortname attribute path
@@ -421,146 +406,6 @@ class Configuration
                 break;
             }
         }
-    }
-
-    /**
-     * get the required datasets for the output format and pixel resolution
-     * @param format - output format
-     * @param groupname - group name
-     * @param shortname - short name
-     * @param resolution - pixel resolution
-     */
-    void getRequiredDatasetsAndResolution(const std::string &format,
-                                          const std::string &groupname,
-                                          const std::string &shortName,
-                                          std::string &rowName,
-                                          std::string &colName,
-                                          std::string &latName,
-                                          std::string &lonName,
-                                          short &resolution)
-    {
-        std::vector<std::string> datasets = getRequiredDatasetsByFormat(
-            format, groupname, shortName, resolution);
-        std::string datasetName;
-
-        for (std::vector<std::string>::iterator it = datasets.begin();
-             it != datasets.end();
-             it++)
-        {
-            datasetName = *it;
-            if (datasetName.find("row") != std::string::npos)
-                rowName = datasetName;
-            if (datasetName.find("col") != std::string::npos)
-                colName = datasetName;
-            if (datasetName.find("lat") != std::string::npos)
-                latName = datasetName;
-            if (datasetName.find("lon") != std::string::npos)
-                lonName = datasetName;
-        }
-    }
-
-    /**
-     * get lat/lon/row/column datasets
-     * @param format output format
-     * @param group name
-     * @return lat/lon/row/column datasets names
-     */
-    std::vector<std::string> getRequiredDatasetsByFormat(
-        const std::string &format,
-        const std::string &groupname,
-        const std::string &shortname,
-        short &resolution)
-    {
-        std::vector<std::string> datasets;
-        for (std::map<std::string,
-                      std::map<std::string, std::vector<std::string>>>::iterator
-                 it = requiredDatasets.begin();
-             it != requiredDatasets.end();
-             it++)
-        {
-            if (regex_match(format, boost::regex(it->first)))
-            {
-                for (std::map<std::string, std::vector<std::string>>::iterator
-                         map_it = it->second.begin();
-                     map_it != it->second.end();
-                     map_it++)
-                {
-                    if (regex_match(groupname, boost::regex(map_it->first)))
-                    {
-                        datasets = map_it->second;
-                        getResolution(groupname, shortname, resolution);
-                        break;
-                    }
-                }
-                if (datasets.size() == 0)
-                {
-                    datasets = it->second["DEFAULT"];
-                    getResolution(groupname, shortname, resolution);
-                }
-            }
-        }
-        return datasets;
-    }
-
-    /**
-     * get the pixel resolution
-     * @param groupname - group name
-     * @param shortname - short name
-     * @param resolution - pixel resolution
-     */
-    void getResolution(const std::string &groupname,
-                       const std::string shortname,
-                       short &resolution)
-    {
-        for (std::map<std::string, std::map<std::string, std::string>>::iterator
-                 it = resolutions.begin();
-             it != resolutions.end();
-             it++)
-        {
-            if (regex_match(groupname, boost::regex(it->first)))
-            {
-                for (std::map<std::string, std::string>::iterator it2 =
-                         it->second.begin();
-                     it2 != it->second.end();
-                     it2++)
-                {
-                    if (regex_match(shortname, boost::regex(it2->first)))
-                    {
-                        resolution = boost::lexical_cast<short>(it2->second);
-                        break;
-                    }
-                }
-            }
-        }
-    }
-
-    /**
-     * get projection for geotiff format by group name
-     * @param groupname - group name
-     * @return
-     */
-    std::string getProjection(const std::string &groupname)
-    {
-        std::string projection;
-
-        for (std::map<std::string, std::string>::iterator it =
-                 projections.begin();
-             it != projections.end();
-             it++)
-        {
-            if (regex_match(groupname, boost::regex(it->first)))
-            {
-                projection = it->second;
-                break;
-            }
-        }
-
-        if (projection.empty())
-        {
-            projection = projections["DEFAULT"];
-        }
-
-        return projection;
     }
 
     /**
@@ -711,72 +556,6 @@ class Configuration
         LOG_DEBUG("Configuration::getMatchingCoordinateDatasetNames(): matched "
                   << timeName << "," << latitudeName << "," << longitudeName
                   << "," << ignoreName);
-    }
-
-    /**
-     * @brief Get the time coordinate dataset name.
-     *
-     * @param datasetName The dataset whose coordinates are being accessed.
-     * @param shortName The collection shortname.
-     * @return The name of the time dataset.
-     */
-    std::string getTimeCoordinateName(std::string &datasetName,
-                                      std::string &shortName)
-    {
-        std::vector<std::string> datasetNames(1, datasetName);
-        std::string timeName, latitudeName, longitudeName, ignoreName;
-        this->getMatchingCoordinateDatasetNames(shortName,
-                                                datasetNames,
-                                                timeName,
-                                                latitudeName,
-                                                longitudeName,
-                                                ignoreName);
-
-        return timeName;
-    }
-
-    /**
-     * @brief Get the latitude coordinate dataset name.
-     *
-     * @param datasetName The dataset whose coordinates are being accessed.
-     * @param shortName The collection shortname.
-     * @return The name of the latitude dataset.
-     */
-    std::string getLatitudeCoordinateName(std::string &datasetName,
-                                          std::string &shortName)
-    {
-        std::vector<std::string> datasetNames(1, datasetName);
-        std::string timeName, latitudeName, longitudeName, ignoreName;
-        this->getMatchingCoordinateDatasetNames(shortName,
-                                                datasetNames,
-                                                timeName,
-                                                latitudeName,
-                                                longitudeName,
-                                                ignoreName);
-
-        return latitudeName;
-    }
-
-    /**
-     * @brief Get the longitude coordinate dataset name.
-     *
-     * @param datasetName The dataset whose coordinates are being accessed.
-     * @param shortName The collection shortname.
-     * @return The name of the longitude dataset.
-     */
-    std::string getLongitudeCoordinateName(std::string &datasetName,
-                                           std::string &shortName)
-    {
-        std::vector<std::string> datasetNames(1, datasetName);
-        std::string timeName, latitudeName, longitudeName, ignoreName;
-        this->getMatchingCoordinateDatasetNames(shortName,
-                                                datasetNames,
-                                                timeName,
-                                                latitudeName,
-                                                longitudeName,
-                                                ignoreName);
-
-        return longitudeName;
     }
 
     /**
@@ -2295,43 +2074,6 @@ class Configuration
     }
 
     /**
-     * Check if shortname, group, or dataset exists granule file cache.
-     * @param shortName product shortname
-     * @param group: group
-     * @return Return TRUE if shortname, group, or dataset exists.  FALSE
-     * otherwise
-     */
-    bool isShortNameGroupDatasetFromGranuleFile(const std::string &shortName,
-                                                const std::string &group)
-    {
-        LOG_DEBUG("Configuration::isShortNameGroupDatasetFromGranuleFile(): "
-                  "ENTER group: "
-                  << group);
-
-        bool patternMatched = false;
-        std::string shortNamePattern("");
-
-        for (const auto &keyinfo : shortNameGroupDatasetFromGranuleFile)
-        {
-            shortNamePattern = keyinfo.first;
-            for (const auto &valueinfo : keyinfo.second)
-            {
-                if (shortNamePattern == shortName && valueinfo == group)
-                {
-                    LOG_DEBUG("Configuration::"
-                              "isShortNameGroupDatasetFromGranuleFile() "
-                              "FOUND  shortName: "
-                              << shortNamePattern << " group: " << valueinfo);
-                    patternMatched = true;
-                    break;
-                }
-            }
-        }
-
-        return patternMatched;
-    }
-
-    /**
      * Retrieve the shortname+version number from the cache storage of the
      * granule.
      * @param shortName product shortname
@@ -2506,8 +2248,6 @@ class Configuration
         requiredDatasets;
 
     std::map<std::string, std::map<std::string, std::string>> resolutions;
-
-    std::map<std::string, std::string> projections;
 
     bool freeboardSwathSegment;
 
