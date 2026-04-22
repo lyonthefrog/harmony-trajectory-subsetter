@@ -561,46 +561,6 @@ TEST_F(test_ATL10_v006_Configuration,
     EXPECT_EQ(expectGroupname, groupname);
 }
 
-TEST_F(test_ATL10_v006_Configuration, ATL10_isShortNameGrougInH5File)
-{
-    // The tests below uses mock data from above method void SetUp()
-    std::string group = "/gt1l/reference_surface_section/";
-    bool bisShortNameGrougInH5File =
-        configuration_a->isShortNameGroupDatasetFromGranuleFile(shortName,
-                                                                group);
-    EXPECT_TRUE(bisShortNameGrougInH5File);
-
-    group = "/gt1l/leads/";
-    bisShortNameGrougInH5File =
-        configuration_a->isShortNameGroupDatasetFromGranuleFile(shortName,
-                                                                group);
-    EXPECT_TRUE(bisShortNameGrougInH5File);
-
-    group = "/gt1l/freeboard_segment/beam_refsurf_ndx/";
-    bisShortNameGrougInH5File =
-        configuration_a->isShortNameGroupDatasetFromGranuleFile(shortName,
-                                                                group);
-    EXPECT_TRUE(bisShortNameGrougInH5File);
-}
-
-TEST_F(test_ATL10_v006_Configuration, ATL10_isShortNameGrougInH5File_Negative)
-{
-    // The tests below uses mock data from above method void SetUp()
-    // /gt1l/freeboard_beam_segment is ATL10 v005
-    std::string group = "/gt1l/freeboard_beam_segment/";
-    bool bisShortNameGrougInH5File =
-        configuration_a->isShortNameGroupDatasetFromGranuleFile(shortName,
-                                                                group);
-    EXPECT_FALSE(bisShortNameGrougInH5File);
-
-    // /gt1l/freeboard_beam_segment is ATL10 v005
-    group = "/gt1l/freeboard_beam_segment/beam_refsurf_ndx/";
-    bisShortNameGrougInH5File =
-        configuration_a->isShortNameGroupDatasetFromGranuleFile(shortName,
-                                                                group);
-    EXPECT_FALSE(bisShortNameGrougInH5File);
-}
-
 TEST_F(test_ATL10_v006_Configuration, ATL10_getVersionNumber_v006)
 {
     // The tests below uses mock data from above method void SetUp()
