@@ -264,15 +264,6 @@ class Configuration
                     resolutions.insert(make_pair(groupnamePattern, keyinfo));
                 }
             }
-
-            if (root.get_child_optional("Projections"))
-            {
-                BOOST_FOREACH (property_tree::ptree::value_type &v,
-                               root.get_child("Projections"))
-                {
-                    projections.insert(make_pair(v.first, v.second.data()));
-                }
-            }
         }
         catch (std::exception &ex)
         {
@@ -2257,8 +2248,6 @@ class Configuration
         requiredDatasets;
 
     std::map<std::string, std::map<std::string, std::string>> resolutions;
-
-    std::map<std::string, std::string> projections;
 
     bool freeboardSwathSegment;
 

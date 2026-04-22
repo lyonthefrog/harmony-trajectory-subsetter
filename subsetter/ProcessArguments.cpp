@@ -34,9 +34,6 @@ int ProcessArguments::process_args(int argc, char *argv[])
         "boundingshape,p",
         program_options::value<std::string>(),
         "Bounding shape(polygon) or .geojson file")(
-        "crs,j",
-        program_options::value<std::string>(),
-        "Reproject to the coordinate reference system (e.g. EPSG:4326")(
         "shortname,n",
         program_options::value<std::string>(),
         "The collection shortName for granules that do not contain a shortName "
@@ -74,7 +71,6 @@ int ProcessArguments::process_args(int argc, char *argv[])
     setSubsettype(variables_map);
     setConfigFile(variables_map);
     setDatasetList(variables_map);
-    setCRS(variables_map);
     setCollectionShortname(variables_map);
 
     return PASS;
@@ -126,15 +122,6 @@ void ProcessArguments::setDatasetList(
         datasetList = variables_map["includedataset"].as<std::string>();
         LOG_INFO("Subset::process_args(): includedataset: " << datasetList);
     }
-}
-
-void ProcessArguments::setCRS(program_options::variables_map variables_map)
-{
-    // Access coordinate reference system / reprojection, if specified.
-    if (variables_map.count("crs"))
-        reproject = true;
-    else
-        reproject = false;
 }
 
 void ProcessArguments::setCollectionShortname(

@@ -62,8 +62,6 @@ below:
 * `RequiredDatasets` - A dictionary denoting required variables for different
   collections. A regular expression pattern specifies the variables to which
   the required variables are applicable.
-* `Projections` - A dictionary mapping the prefix of some variable paths to a
-  string representing the projection (e.g., "NLAEA", "SLAEA" or "CEA").
 
 ### Versioning:
 

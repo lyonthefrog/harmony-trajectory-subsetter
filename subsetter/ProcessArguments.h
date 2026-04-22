@@ -44,7 +44,6 @@ class ProcessArguments
     std::string getCollShortName() { return collShortName; }
     std::string getLogLevel() { return logLevel; }
     std::string getLogFile() { return logFile; }
-    bool isReproject() { return reproject; }
 
     std::vector<geobox> *getGeoboxes() { return geoboxes; }
     std::vector<std::string> getDatasetsToInclude()
@@ -58,7 +57,6 @@ class ProcessArguments
     void setSubsettype(program_options::variables_map variables_map);
     void setConfigFile(program_options::variables_map variables_map);
     void setDatasetList(program_options::variables_map variables_map);
-    void setCRS(program_options::variables_map variables_map);
     void setCollectionShortname(program_options::variables_map variables_map);
 
     int showHelpVerifyFilename(program_options::options_description description,
@@ -81,7 +79,6 @@ class ProcessArguments
     std::string collShortName;
     std::string logLevel;
     std::string logFile;
-    bool reproject;
 
     std::vector<geobox> *geoboxes =
         nullptr; // Multiple bounding boxes can be specified.
