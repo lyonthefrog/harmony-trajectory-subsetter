@@ -231,8 +231,6 @@ class HarmonyAdapter(BaseHarmonyAdapter):
 
         * `--crs` - Specifies a coordinate system to project the output,
           including EPSG codes.
-        * `--reformat` - Specifies the output format, such a "GeoTIFF". A
-          future feature.
         * `--subsettype` - Can be "ICESAT", "SMAP" or "GLAS". Omitted as
           not included in the `ICESat2ToolAdapter.py`.
 

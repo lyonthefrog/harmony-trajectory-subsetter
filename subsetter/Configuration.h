@@ -316,12 +316,6 @@ class Configuration
     void setFreeboardSwathSegment(bool exist) { freeboardSwathSegment = exist; }
 
     /**
-     * @return boolean value whether the freeboard swath segment group exists in
-     * the input file
-     */
-    bool freeboardSwathSegmentExist() { return freeboardSwathSegment; }
-
-    /**
      * get shortname attribute path
      * @return shortname attribute paths
      */
